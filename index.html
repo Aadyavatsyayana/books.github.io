@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dreamy Stories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: #faf7f5;
+        color: #333;
+    }
+
+    header {
+        text-align: center;
+        padding: 30px;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: 2px;
+    }
+
+    .grid {
+        column-count: 3;
+        column-gap: 15px;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        margin-bottom: 15px;
+        padding: 15px;
+        border-radius: 15px;
+        display: inline-block;
+        width: 100%;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .title {
+        font-weight: 500;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .preview {
+        font-size: 14px;
+        color: #666;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 8px;
+        background: #ffb6c1;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #ff8fab;
+    }
+
+    .full {
+        margin-top: 10px;
+        font-size: 14px;
+        display: none;
+    }
+
+    @media(max-width: 900px) {
+        .grid {
+            column-count: 2;
+        }
+    }
+
+    @media(max-width: 600px) {
+        .grid {
+            column-count: 1;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>✨ Dreamy Stories ✨</header>
+
+<div class="grid">
+
+    <div class="card">
+        <div class="title">The Midnight Cat 🐈‍⬛</div>
+        <div class="preview">A strange cat appears every night...</div>
+        <button onclick="toggleStory(0)">Read</button>
+        <div class="full">At exactly midnight, the cat would sit by her window. No one knew where it came from—but it always stared like it knew something...</div>
+    </div>
+
+    <div class="card">
+        <div class="title">Cloud Letters ☁️</div>
+        <div class="preview">Messages hidden in the sky...</div>
+        <button onclick="toggleStory(1)">Read</button>
+        <div class="full">Every afternoon, the clouds spelled words only she could understand. Until one day, they spelled her name...</div>
+    </div>
+
+    <div class="card">
+        <div class="title">The Pink Diary 💕</div>
+        <div class="preview">A diary that writes back...</div>
+        <button onclick="toggleStory(2)">Read</button>
+        <div class="full">She wrote her secrets inside—but the next day, new messages appeared. Someone… or something… was replying.</div>
+    </div>
+
+</div>
+
+<script>
+function toggleStory(index) {
+    const stories = document.querySelectorAll(".full");
+    const story = stories[index];
+
+    if (story.style.display === "block") {
+        story.style.display = "none";
+    } else {
+        story.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
